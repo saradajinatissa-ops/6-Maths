@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#165d55">
+    <meta name="description" content="6 ශ්‍රේණියේ ගණිතය සිංහලෙන් ඉගෙන ගන්න සහ අභ්‍යාස කරන්න.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>6 ගණිතය — ඉගෙන ගනිමු</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="මුල් පිටුව">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>6 ගණිතය</span>
+      </a>
+      <div class="top-actions">
+        <span id="connection-status" class="connection-status" role="status">සම්බන්ධයි</span>
+        <button id="install-button" class="button button-small" type="button" hidden>📲 ස්ථාපනය</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">6 ශ්‍රේණිය · සිංහල මාධ්‍යය</p>
+          <h1>ගණිතය විනෝදයෙන්<br>ඉගෙන ගනිමු!</h1>
+          <p class="hero-copy">පාඩමක් තෝරන්න. ඉගෙන ගන්න. අභ්‍යාස කරලා දක්ෂයෙක් වෙන්න.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span>＋</span><span>÷</span><span>×</span><span>−</span></div>
+      </section>
+
+      <section class="progress-card" aria-label="ඔබේ ප්‍රගතිය">
+        <div>
+          <p class="card-label">ඔබේ මුළු ලකුණු</p>
+          <p class="score"><span id="total-score">0</span><span class="score-unit">ලකුණු</span></p>
+        </div>
+        <div class="progress-icon" aria-hidden="true">🏆</div>
+      </section>
+
+      <section class="topics-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">අද ඉගෙන ගනිමු</p>
+            <h2>පාඩමක් තෝරන්න</h2>
+          </div>
+        </div>
+        <div id="topic-list" class="topic-grid"></div>
+      </section>
+
+      <section id="lesson-panel" class="lesson-panel" aria-live="polite" hidden>
+        <div class="lesson-heading">
+          <div>
+            <p class="eyebrow">පාඩම</p>
+            <h2 id="lesson-title"></h2>
+          </div>
+          <button id="close-lesson" class="icon-button" type="button" aria-label="පාඩම වසන්න">×</button>
+        </div>
+        <p id="lesson-copy" class="lesson-copy"></p>
+        <div id="lesson-example" class="example-box"></div>
+        <button id="start-practice" class="button" type="button">අභ්‍යාසය පටන් ගනිමු <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="practice-panel" class="practice-panel" aria-live="polite" hidden>
+        <div class="lesson-heading">
+          <div>
+            <p class="eyebrow">පුහුණු වීම</p>
+            <h2 id="practice-title"></h2>
+          </div>
+          <span id="question-count" class="question-count"></span>
+        </div>
+        <p id="question-text" class="question-text"></p>
+        <form id="answer-form" class="answer-form">
+          <label for="answer-input">ඔබේ පිළිතුර</label>
+          <div class="answer-row">
+            <input id="answer-input" inputmode="decimal" autocomplete="off" required aria-describedby="answer-feedback">
+            <button class="button" type="submit">පිළිතුරු දෙන්න</button>
+          </div>
+        </form>
+        <p id="answer-feedback" class="feedback" role="status"></p>
+        <button id="next-question" class="button button-secondary" type="button" hidden>ඊළඟ ප්‍රශ්නය <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+
+    <footer><p>📴 අන්තර්ජාලය නැතිවත් භාවිතා කළ හැකියි</p></footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
